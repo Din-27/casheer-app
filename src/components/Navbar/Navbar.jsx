@@ -1,18 +1,21 @@
 
+import { Menu } from "lucide-react";
+
 export default function Navbar() {
     return (
-        <nav className="bg-cyan-500 w-full border-b border-gray-200 text-white rounded-2xl">
-            <div className="w-full flex flex-wrap items-center justify-between mx-auto p-4">
-                <a href="https://flowbite.com/" className="flex items-center space-x-3 rtl:space-x-reverse">
-                    <span className="self-center text-3xl font-semibold whitespace-nowrap ">Konoha cafe</span>
+        <nav className="bg-white w-full border border-slate-200 text-slate-900 rounded-xl shadow-sm">
+            <div className="w-full flex flex-wrap items-center justify-between mx-auto px-4 py-3">
+                <a href="#" className="flex items-center space-x-2.5">
+                    <img src="/img/logo.png" alt="Logo" className="w-8 h-8 object-contain" />
+                    <span className="self-center text-xl font-semibold whitespace-nowrap text-slate-900">Konoha Cafe</span>
                 </a>
-                <div className="flex md:order-2 space-x-3 md:space-x-0 rtl:space-x-reverse">
-                    <button type="button" className="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-4 py-2 text-center">Get started</button>
-                    <button data-collapse-toggle="navbar-sticky" type="button" className="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-500 rounded-lg md:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200" aria-controls="navbar-sticky" aria-expanded="false">
+                <div className="flex md:order-2 space-x-2">
+                    <button type="button" className="text-white bg-cyan-500 hover:bg-cyan-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 font-medium rounded-lg text-sm px-4 py-2 transition-colors">
+                        Get started
+                    </button>
+                    <button data-collapse-toggle="navbar-sticky" type="button" className="inline-flex items-center p-2 w-9 h-9 justify-center text-sm text-slate-500 rounded-lg md:hidden hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-200" aria-controls="navbar-sticky" aria-expanded="false">
                         <span className="sr-only">Open main menu</span>
-                        <svg className="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 17 14">
-                            <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M1 1h15M1 7h15M1 13h15" />
-                        </svg>
+                        <Menu className="w-5 h-5" />
                     </button>
                 </div>
                 <div className="items-center justify-between hidden w-full md:flex md:w-auto md:order-1" id="navbar-sticky">

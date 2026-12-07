@@ -13,17 +13,18 @@ export default function Receipt() {
     return (
         <div
             onClick={closeModalReceipt}
-            className="fixed w-full h-screen left-0 top-0 z-10 flex flex-wrap justify-center content-center p-24"
+            className="fixed w-full h-screen left-0 top-0 z-10 flex flex-wrap justify-center content-center p-4 sm:p-10 md:p-24"
         >
             <div
                 className="fixed glass w-full h-screen left-0 top-0 z-0"
             ></div>
             <div
+                onClick={(e) => e.stopPropagation()}
                 className="w-96 rounded-3xl bg-white shadow-xl overflow-hidden z-10"
             >
                 <div id="receipt-content" className="text-left w-full text-sm p-6 overflow-auto">
                     <div className="text-center">
-                        <img src='/img/receipt-logo.png' alt="Tailwind POS" className="mb-3 w-8 h-8 inline-block" />
+                        <img src='/img/logo.png' alt="Casheer App" className="mb-3 w-12 h-12 inline-block object-contain" />
                         <h2 className="text-xl font-semibold">TAILWIND POS</h2>
                         <p>CABANG KONOHA SELATAN</p>
                     </div>

@@ -6,15 +6,15 @@ const getProducts = async () => {
 }
 
 const addProduct = async (product) => {
-    (await indexedDBConnection()).add('products', product)
+    return (await indexedDBConnection()).add('products', product)
 }
 
-const editProduct = async (product, id) => {
-    (await indexedDBConnection()).put('products', product, id)
+const editProduct = async (product) => {
+    return (await indexedDBConnection()).put('products', product)
 }
 
 const deleteProduct = async (id) => {
-    (await indexedDBConnection()).delete('products', id)
+    return (await indexedDBConnection()).delete('products', id)
 }
 
 export default {

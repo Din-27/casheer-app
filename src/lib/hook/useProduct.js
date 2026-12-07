@@ -17,7 +17,7 @@ export const useProduct = () => {
             const item = params.get('category')
             let _products = products
             if (item) {
-                const filter = products.filter(x => x.category.toLocaleLowerCase() === item.toLocaleLowerCase())
+                const filter = products.filter(x => x.category?.toLocaleLowerCase() === item.toLocaleLowerCase())
                 if (filter.length > 0) {
                     _products = filter
                 }
@@ -29,7 +29,8 @@ export const useProduct = () => {
             dispatch(setProducts({ products: [] }))
         },
         filteredProducts: (keyword) => {
-            const rg = keyword ? new RegExp(keyword, "gi") : null;
+            const escaped = keyword ? keyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') : '';
+            const rg = escaped ? new RegExp(escaped, "gi") : null;
             dispatch(setProducts({ products: products.filter((p) => !rg || p.name.match(rg)) }))
         },
         startWithProductData: async () => {
@@ -39,8 +40,7 @@ export const useProduct = () => {
                 await api.addProduct(product);
                 result.push(product)
             }
-            Promise.all(result)
-                .then(() => { return 'sukses' })
+            return result
         },
         startBlank: () => {
             dispatch(setFirstTime({ firstTime: false }))

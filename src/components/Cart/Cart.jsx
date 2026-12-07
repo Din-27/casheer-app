@@ -21,7 +21,7 @@ export default function Cart() {
     }
 
     return (
-        <div className="w-5/12 flex flex-col bg-blue-gray-50 h-full bg-white pr-4 pl-2 py-4">
+        <div className="w-full lg:w-5/12 flex flex-col h-full bg-white pr-4 pl-2 py-4">
             <div className="bg-white rounded-3xl flex flex-col h-full shadow">
                 <button onClick={handlerVisibleSideCart} className="m-4 w-9 h-9 rounded-full border-2 text-gray-400 hover:text-gray-500">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="icon icon-tabler icons-tabler-outline icon-tabler-x"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M18 6l-12 12" /><path d="M6 6l12 12" /></svg>
@@ -111,6 +111,7 @@ export default function Cart() {
                                                 <input
                                                     type="text"
                                                     value={x.qty}
+                                                    readOnly
                                                     className="bg-white rounded-lg text-center shadow focus:outline-none focus:shadow-lg text-sm"
                                                 />
                                                 <button

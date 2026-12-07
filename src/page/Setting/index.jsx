@@ -26,13 +26,13 @@ export default function Setting() {
 
     return (
         <Layout>
-            <div className="flex flex-col bg-blue-gray-50 h-full w-full mx-4 my-6">
-                <h1 className="text-5xl font-bold border-b-4 pb-6 border-white">
+            <div className="flex flex-col bg-background h-full w-full px-4 sm:px-6 py-5 overflow-x-hidden">
+                <h1 className="text-2xl sm:text-3xl font-bold border-b border-border pb-4 text-foreground">
                     Setting
                 </h1>
 
-                <div className="flex min-h-full">
-                    <div className="max-h-[85vh] w-1/3 flex flex-col overflow-auto mt-4 px-4 space-y-4 py-4">
+                <div className="flex flex-col md:flex-row min-h-full gap-4">
+                    <div className="w-full md:w-1/3 flex flex-row md:flex-col overflow-x-auto md:overflow-auto mt-4 px-2 md:px-4 gap-2 md:space-y-4 py-2 md:py-4">
                         {SettingJson.map((x, y) => (
                             x.status === 'enable' &&
                             <button
@@ -44,9 +44,9 @@ export default function Setting() {
                             </button>
                         ))}
                     </div>
-                    <div className="w-full">
-                        <h2 className='text-3xl border-b-2 pb-2 border-white font-bold mt-8 uppercase'>{param}</h2>
-                        <div className="max-h-[85vh] w-full overflow-auto mt-4 space-y-6 py-4 px-12">
+                    <div className="w-full md:w-2/3">
+                        <h2 className='text-lg sm:text-xl border-b border-border pb-2 font-semibold mt-2 md:mt-6 uppercase text-foreground'>{param}</h2>
+                        <div className="max-h-[85vh] w-full overflow-auto mt-4 space-y-6 py-4 px-2 sm:px-6 md:px-12">
                             <SettingSection name={param} />
                         </div>
                     </div>

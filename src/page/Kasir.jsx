@@ -18,6 +18,7 @@ export default function Kasir() {
 
     return (
         <Layout>
+            <div className="flex flex-col lg:flex-row h-full w-full overflow-hidden">
             <Menu
                 title={'Kasir'}
                 session='kasir'
@@ -39,6 +40,7 @@ export default function Kasir() {
                 onClickCard={addToCart}
                 onClickSideSearch={handlerVisibleSideCart} />
             {sideCart && <Cart />}
+            </div>
         </Layout>
     )
 }

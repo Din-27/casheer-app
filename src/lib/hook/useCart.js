@@ -16,7 +16,7 @@ export const useCart = () => {
         },
         addToCart: (product) => {
             const index = cart
-                .findIndex((p) => p.productId === product?.id || '');
+                .findIndex((p) => p.productId === product?.id);
             if (index === -1) {
                 dispatch(addCart({
                     carts: {

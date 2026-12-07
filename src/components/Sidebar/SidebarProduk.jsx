@@ -3,6 +3,9 @@ import { useSelector } from "react-redux";
 import { useDispatch } from "react-redux";
 import { setImagePreview, setSideProduct } from "../../redux/slice/productSlice";
 import Input from "../Input/Input";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "../ui/dialog";
+import { Button } from "../ui/button";
+import { X, Upload, Trash2, Save } from "lucide-react";
 
 export default function SidebarProduk({ product }) {
     const dispatch = useDispatch()
@@ -11,12 +14,11 @@ export default function SidebarProduk({ product }) {
 
     const handlerVisibleSideProduct = () => {
         dispatch(setSideProduct({ sideProduct: false }))
-        dispatch(setSideProduct({ sideProduct: false }))
     }
 
     // create a preview as a side effect, whenever selected file is changed
     useEffect(() => {
-        if (!selectedFile) {
+        if (!(selectedFile instanceof File)) {
             dispatch(setImagePreview({
                 imagePreview: product.image
             }));
@@ -33,7 +35,7 @@ export default function SidebarProduk({ product }) {
 
     const onSelectFile = (e) => {
         if (!e.target.files || e.target.files.length === 0) {
-            setSelectedFile(product.image.replace('/img/', ''))
+            setSelectedFile(undefined)
             return
         }
 
@@ -42,49 +44,64 @@ export default function SidebarProduk({ product }) {
     }
 
     return (
-        <div className="h-full w-5/12 flex flex-col bg-blue-gray-50 h-full bg-white pr-4 pl-2 py-4">
-            <div className="bg-white rounded-3xl flex flex-col h-full shadow">
-                <button
-                    onClick={handlerVisibleSideProduct}
-                    className="m-4 w-9 h-9 rounded-full border-2 text-gray-400 hover:text-gray-500"
-                >
-                    <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="icon icon-tabler icons-tabler-outline icon-tabler-x"
+        <Dialog onOpenChange={handlerVisibleSideProduct}>
+            <DialogContent className="flex flex-col max-h-[90vh]">
+                <DialogHeader className="flex-row items-center justify-between space-y-0">
+                    <div>
+                        <DialogTitle>
+                            {productAction === 'Add' ? 'Tambah Produk' : 'Edit Produk'}
+                        </DialogTitle>
+                        <DialogDescription className="mt-1">
+                            Lengkapi detail produk di bawah ini.
+                        </DialogDescription>
+                    </div>
+                    <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon"
+                        onClick={handlerVisibleSideProduct}
                     >
-                        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                        <path d="M18 6l-12 12" />
-                        <path d="M6 6l12 12" />
-                    </svg>
-                </button>
-                <div className="flex-1 w-full px-4 overflow-auto space-y-4 py-4">
-                    <label htmlFor="dropzone-file" className="flex flex-col items-center justify-center w-full h-64 border-2 border-gray-300 border-dashed rounded-lg cursor-pointer bg-gray-50-800 hover:bg-gray-100">
-                        {imagePreview && <img className="w-44 h-44 m-auto" src={imagePreview} alt="image" />}
+                        <X className="h-4 w-4" />
+                    </Button>
+                </DialogHeader>
+
+                <div className="flex-1 overflow-y-auto px-6 py-4 space-y-4">
+                    <label
+                        htmlFor="dropzone-file"
+                        className="flex flex-col items-center justify-center w-full h-48 border-2 border-border border-dashed rounded-xl cursor-pointer bg-muted/50 hover:bg-muted transition-colors"
+                    >
+                        {imagePreview ? (
+                            <img className="w-36 h-36 object-contain rounded-lg" src={imagePreview} alt="preview" />
+                        ) : (
+                            <div className="flex flex-col items-center justify-center text-muted-foreground">
+                                <Upload className="w-8 h-8 mb-2" />
+                                <span className="text-sm font-medium">Upload gambar produk</span>
+                            </div>
+                        )}
                         <input id="dropzone-file" type="file" onChange={onSelectFile} className="hidden" />
                     </label>
                     {Object.keys(product).map((x, y) => {
                         if (x !== 'id' && x !== 'image')
                             return <Input key={y} type="text" placeholder={x} labelName={x} value={product[x]} />
-                    }
-                    )}
-                    <button
-                        className={`uppercase text-white rounded-2xl text-lg w-full py-3 focus:outline-none bg-cyan-500 hover:bg-cyan-600`}
-                    >
-                        {productAction}
-                    </button>
-                    {productAction !== 'Add' && <button
-                        className={`uppercase text-white rounded-2xl text-lg w-full py-3 focus:outline-none bg-red-500 hover:bg-red-600`}
-                    >
-                        Delete
-                    </button>}
+                    })}
                 </div>
-            </div>
-        </div >
+
+                <DialogFooter>
+                    {productAction !== 'Add' && (
+                        <Button type="button" variant="destructive">
+                            <Trash2 className="w-4 h-4" />
+                            Delete
+                        </Button>
+                    )}
+                    <Button type="button" variant="outline" onClick={handlerVisibleSideProduct}>
+                        Batal
+                    </Button>
+                    <Button type="button">
+                        <Save className="w-4 h-4" />
+                        {productAction}
+                    </Button>
+                </DialogFooter>
+            </DialogContent>
+        </Dialog>
     );
 }

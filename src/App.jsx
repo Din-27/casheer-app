@@ -18,10 +18,10 @@ function RouterContent() {
   useEffect(() => {
     if (!token) {
       navigate('/login')
-    } else {
+    } else if (pathname === '/login') {
       navigate('/')
     }
-  }, [token])
+  }, [token, pathname, navigate])
 
   return (
     <Routes>

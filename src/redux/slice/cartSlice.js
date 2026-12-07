@@ -33,6 +33,6 @@ export const cartSlice = createSlice({
 })
 
 // Action creators are generated for each case reducer function
-export const { setCart, addCart, setSideCart, changeCart, delCart, clearCart, totalPrice } = cartSlice.actions
+export const { setCart, addCart, setSideCart, changeCart, delCart, clearCart } = cartSlice.actions
 
 export default cartSlice.reducer
