@@ -5,6 +5,7 @@ import Kasir from "./Kasir";
 import Pembayaran from "./Pembayaran";
 import User from "./User";
 import Privasi from "./Privasi";
+import PrinterSetting from "./Printer";
 
 const SettingSection = ({ name }) => {
     switch (name) {
@@ -16,6 +17,8 @@ const SettingSection = ({ name }) => {
             return <User />
         case 'privasi':
             return <Privasi />
+        case 'printer':
+            return <PrinterSetting />
         default:
             return <Kasir />
     }
@@ -33,7 +36,7 @@ export default function Setting() {
 
                 <div className="flex flex-col md:flex-row min-h-full gap-4">
                     <div className="w-full md:w-1/3 flex flex-row md:flex-col overflow-x-auto md:overflow-auto mt-4 px-2 md:px-4 gap-2 md:space-y-4 py-2 md:py-4">
-                        {SettingJson.map((x, y) => (
+                        {[...SettingJson, { name: "Printer", value: "printer", status: "enable" }].map((x, y) => (
                             x.status === 'enable' &&
                             <button
                                 onClick={() => setParam(x.value)}

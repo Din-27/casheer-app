@@ -21,8 +21,8 @@ export default function Cart() {
     }
 
     return (
-        <div className="w-full lg:w-5/12 flex flex-col h-full bg-white pr-4 pl-2 py-4">
-            <div className="bg-white rounded-3xl flex flex-col h-full shadow">
+        <div className="fixed inset-x-0 bottom-0 z-50 max-h-[85vh] w-full flex flex-col rounded-t-2xl border-t border-border bg-card shadow-2xl lg:static lg:max-h-full lg:w-5/12 lg:flex-shrink-0 lg:rounded-none lg:border-t-0 lg:shadow-none lg:bg-transparent lg:pr-4 lg:pl-2 lg:py-4">
+            <div className="bg-card rounded-t-2xl lg:rounded-3xl flex flex-col h-full lg:border lg:border-border lg:shadow-sm overflow-hidden">
                 <button onClick={handlerVisibleSideCart} className="m-4 w-9 h-9 rounded-full border-2 text-gray-400 hover:text-gray-500">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="icon icon-tabler icons-tabler-outline icon-tabler-x"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M18 6l-12 12" /><path d="M6 6l12 12" /></svg>
                 </button>
@@ -75,16 +75,16 @@ export default function Cart() {
                         <div className="flex-1 w-full px-4 overflow-auto ">
                             {cart.map((x, y) => (
                                 <div key={y}>
-                                    <div className="select-none mb-3 bg-blue-gray-50 rounded-lg w-full text-blue-gray-700 py-2 px-2 flex items-center justify-between">
-                                        <div>
+                                    <div className="select-none mb-3 bg-muted/60 border border-border rounded-xl w-full text-foreground py-2.5 px-3 flex items-center justify-between gap-2">
+                                        <div className="flex items-center gap-3 flex-1 min-w-0">
                                             <img
                                                 src={x.image}
                                                 alt={x.name}
-                                                className="rounded-lg h-10 w-10 bg-white shadow mr-2"
+                                                className="rounded-lg h-12 w-12 lg:h-14 lg:w-14 object-cover bg-card shadow-sm shrink-0"
                                             />
-                                            <div className="flex-grow">
-                                                <h5 className="text-sm">{x.name}</h5>
-                                                <p className="text-xs block">{priceFormat(x.price)}</p>
+                                            <div className="flex-grow min-w-0">
+                                                <h5 className="text-sm lg:text-base font-medium truncate">{x.name}</h5>
+                                                <p className="text-xs lg:text-sm font-semibold text-primary block">{priceFormat(x.price)}</p>
                                             </div>
                                         </div>
                                         <div className="py-1">
@@ -164,12 +164,12 @@ export default function Cart() {
                             </div>
                         </div>
                         <hr className="my-2" />
-                        <div className="lg:grid grid-cols-3 flex flex-wrap gap-2 mt-2">
+                        <div className="lg:grid grid-cols-3 flex flex-wrap gap-4 mt-2">
                             {moneys.map((x, y) => (
                                 <div key={y}>
                                     <button
                                         onClick={() => addCash(x)}
-                                        className="bg-white rounded-lg shadow hover:shadow-lg focus:outline-none inline-block px-2 py-1 text-sm"
+                                        className="w-full h-full bg-white border rounded-lg shadow hover:shadow-lg focus:outline-none inline-block p-4 text-sm"
                                     >
                                         +<span>{numberFormat(x)}</span>
                                     </button>
@@ -231,13 +231,13 @@ export default function Cart() {
                     <button
                         disabled={!submitable()}
                         onClick={submitReceipt}
-                        className={`text-white rounded-2xl text-lg w-full py-3 focus:outline-none 
+                        className={`h-10 rounded-lg text-sm font-medium w-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring 
                         ${submitable()
-                                ? "bg-cyan-500 hover:bg-cyan-600"
-                                : "bg-blue-gray-400"
+                                ? "bg-primary text-primary-foreground hover:bg-primary/90"
+                                : "bg-muted text-muted-foreground cursor-not-allowed"
                             }`}
                     >
-                        SUBMIT
+                        Submit
                     </button>
                 </div>
             </div>

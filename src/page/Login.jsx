@@ -1,5 +1,6 @@
 import { useDispatch } from 'react-redux'
 import { setToken } from '../redux/slice/authSlice'
+import { DUMMY_AUTH_USERS } from '../lib/service/shift.service'
 
 export default function Login() {
     const dispatch = useDispatch()
@@ -46,6 +47,21 @@ export default function Login() {
                                 <a href="#" className="text-sm text-cyan-600 hover:underline">Lost Password?</a>
                             </div>
                             <button type="submit" className="w-full text-white bg-cyan-500 hover:bg-cyan-600 focus:ring-4 focus:outline-none focus:ring-cyan-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center">Login to casheer app</button>
+                            <div className="pt-3 border-t border-gray-200">
+                                <p className="text-xs text-gray-500 mb-2 text-center">Login Cepat (Data Dummy Auth):</p>
+                                <div className="grid grid-cols-3 gap-2">
+                                    {DUMMY_AUTH_USERS.map((u) => (
+                                        <button
+                                            key={u.id}
+                                            type="button"
+                                            onClick={handleCasheerAppNavigate}
+                                            className="px-2 py-1.5 text-xs font-medium rounded-md border border-gray-200 hover:bg-cyan-50 hover:border-cyan-300 text-gray-700"
+                                        >
+                                            {u.role}
+                                        </button>
+                                    ))}
+                                </div>
+                            </div>
                             {/* <div class="text-sm font-medium text-gray-500">
                                 Not registered? <a href="#" class="text-blue-700 hover:underline">Create account</a>
                             </div> */}

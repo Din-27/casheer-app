@@ -1,6 +1,9 @@
 import { useSelector } from 'react-redux';
 import { useModalReceipt } from '../../lib/hook/useModalReceipt';
 import { priceFormat } from '../../lib/utils/moneyFormat';
+import { useState } from 'react';
+import { Bluetooth, Printer, Usb, Wifi } from 'lucide-react';
+import { buildEscPosReceipt, printViaBluetooth, printViaUSB, printViaWifi } from '../../lib/utils/thermalPrinter';
 import { useCash } from '../../lib/hook/useCash';
 
 export default function Receipt() {
@@ -9,18 +12,41 @@ export default function Receipt() {
     const { cart } = useSelector((state) => state.cart);
     const { receiptDate, receiptNo } = useSelector((state) => state.modal);
     const { closeModalReceipt, printReceipt } = useModalReceipt();
+    const [printStatus, setPrintStatus] = useState("");
+
+    const handleThermalPrint = async (mode) => {
+        try {
+            setPrintStatus("");
+            const bytes = buildEscPosReceipt({
+                receiptNo,
+                receiptDate,
+                cart,
+                total: getTotalPrice(),
+                cash,
+                change,
+            });
+            if (mode === "usb") await printViaUSB(bytes);
+            if (mode === "bluetooth") await printViaBluetooth(bytes);
+            if (mode === "wifi") {
+                const url = window.prompt("Masukkan URL/IP Print Server WiFi:", localStorage.getItem("thermal_wifi_url") || "http://192.168.1.100:9100/print");
+                if (!url) return;
+                localStorage.setItem("thermal_wifi_url", url);
+                await printViaWifi(bytes, url);
+            }
+            setPrintStatus("Berhasil dikirim ke printer thermal!");
+        } catch (err) {
+            setPrintStatus(err.message || "Gagal terhubung ke printer thermal");
+        }
+    };
 
     return (
         <div
             onClick={closeModalReceipt}
-            className="fixed w-full h-screen left-0 top-0 z-10 flex flex-wrap justify-center content-center p-4 sm:p-10 md:p-24"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4"
         >
             <div
-                className="fixed glass w-full h-screen left-0 top-0 z-0"
-            ></div>
-            <div
                 onClick={(e) => e.stopPropagation()}
-                className="w-96 rounded-3xl bg-white shadow-xl overflow-hidden z-10"
+                className="w-full max-w-sm rounded-xl border border-border bg-card text-card-foreground shadow-xl overflow-hidden"
             >
                 <div id="receipt-content" className="text-left w-full text-sm p-6 overflow-auto">
                     <div className="text-center">
@@ -75,8 +101,44 @@ export default function Receipt() {
                         </div>
                     </div>
                 </div>
-                <div className="p-4 w-full">
-                    <button onClick={printReceipt} className="bg-cyan-500 text-white text-lg px-4 py-3 rounded-2xl w-full focus:outline-none">PROCEED</button>
+                <div className="p-4 border-t border-border bg-muted/40 w-full space-y-2">
+                    {printStatus && (
+                        <p className="text-xs text-center text-muted-foreground">{printStatus}</p>
+                    )}
+                    <button
+                        type="button"
+                        onClick={printReceipt}
+                        className="inline-flex items-center justify-center gap-2 h-10 rounded-lg text-sm font-medium w-full bg-primary text-primary-foreground hover:bg-primary/90 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                        <Printer className="h-4 w-4" />
+                        Print Invoice
+                    </button>
+                    <div className="grid grid-cols-3 gap-2">
+                        <button
+                            type="button"
+                            onClick={() => handleThermalPrint("usb")}
+                            className="inline-flex items-center justify-center gap-1 h-9 rounded-lg border border-input bg-card text-xs font-medium text-foreground hover:bg-accent transition-colors"
+                        >
+                            <Usb className="h-3.5 w-3.5" />
+                            USB
+                        </button>
+                        <button
+                            type="button"
+                            onClick={() => handleThermalPrint("bluetooth")}
+                            className="inline-flex items-center justify-center gap-1 h-9 rounded-lg border border-input bg-card text-xs font-medium text-foreground hover:bg-accent transition-colors"
+                        >
+                            <Bluetooth className="h-3.5 w-3.5" />
+                            Bluetooth
+                        </button>
+                        <button
+                            type="button"
+                            onClick={() => handleThermalPrint("wifi")}
+                            className="inline-flex items-center justify-center gap-1 h-9 rounded-lg border border-input bg-card text-xs font-medium text-foreground hover:bg-accent transition-colors"
+                        >
+                            <Wifi className="h-3.5 w-3.5" />
+                            WiFi
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>

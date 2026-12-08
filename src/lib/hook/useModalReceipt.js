@@ -3,7 +3,6 @@ import { closeModalReceipt, setIsShowModalReceipt, showModalReceipt } from "../.
 import { useSelector } from "react-redux";
 import { clearCart } from "../../redux/slice/cartSlice";
 import { clearCash } from "../../redux/slice/cashSlice";
-import { clearProducts } from "../../redux/slice/productSlice";
 
 export const useModalReceipt = () => {
     const dispatch = useDispatch();
@@ -21,8 +20,10 @@ export const useModalReceipt = () => {
             const titleBefore = document.title;
             const printArea = document.getElementById('print-area');
 
+            if (!receiptContent || !printArea) return;
+
             printArea.innerHTML = receiptContent.innerHTML;
-            document.title = receiptNo;
+            document.title = receiptNo || 'Invoice';
 
             window.print();
             dispatch(setIsShowModalReceipt({ isShowModalReceipt: false }))
@@ -30,12 +31,8 @@ export const useModalReceipt = () => {
             printArea.innerHTML = '';
             document.title = titleBefore;
 
-            // TODO save sale data to database
-
             dispatch(clearCart())
             dispatch(clearCash())
-            dispatch(clearProducts())
-
         }
     };
 };

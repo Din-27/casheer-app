@@ -39,9 +39,9 @@ export default function Home() {
             <Table data={[{ Order: "burger" }]} />
           </div>
 
-          <div className="mt-4 flex justify-start">
+          {/* <div className="mt-4 flex justify-start">
             <Pagination />
-          </div>
+          </div> */}
         </div>
       </div>
     </Layout>

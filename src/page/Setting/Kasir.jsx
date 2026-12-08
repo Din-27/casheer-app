@@ -6,7 +6,15 @@ export default function Kasir() {
     const [preview, setPreview] = useState("");
     const [selectedFile, setSelectedFile] = useState("");
     const [sampleLoaded, setSampleLoaded] = useState(false);
+    const [shiftEnabled, setShiftEnabled] = useState(localStorage.getItem("feature_shift_enabled") !== "false");
     const { startWithProductData, loadProducts } = useProduct();
+
+    const toggleShiftFeature = () => {
+        const next = !shiftEnabled;
+        setShiftEnabled(next);
+        localStorage.setItem("feature_shift_enabled", String(next));
+        window.dispatchEvent(new Event("shift-feature-toggle"));
+    };
 
     const handleLoadSample = async () => {
         await startWithProductData();
@@ -30,10 +38,10 @@ export default function Kasir() {
     };
 
     return (
-        <div className="w-72 space-y-6">
+        <div className="w-full max-w-md space-y-5">
             <label
                 htmlFor="dropzone-file"
-                className="flex flex-col items-center justify-center w-full h-64 border-2 border-gray-300 border-dashed rounded-lg cursor-pointer bg-gray-50-800 hover:bg-gray-100"
+                className="flex flex-col items-center justify-center w-full h-48 border-2 border-border border-dashed rounded-xl cursor-pointer bg-muted/40 hover:bg-muted/70 transition-colors"
             >
                 {preview && (
                     <img className="w-44 h-44 m-auto" src={preview} alt="image" />
@@ -52,16 +60,31 @@ export default function Kasir() {
             </div>
             <button
                 type="button"
-                className={`text-center uppercase text-white rounded-2xl text-lg w-full py-3 focus:outline-none bg-cyan-500 hover:bg-cyan-600`}
+                className="h-10 rounded-lg text-sm font-medium w-full bg-primary text-primary-foreground hover:bg-primary/90 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
                 Simpan Perubahan
             </button>
-            <div className="pt-4 border-t border-slate-200">
-                <p className="text-sm text-slate-500 mb-2">Butuh data contoh untuk mencoba aplikasi?</p>
+            <div className="pt-4 border-t border-border flex items-center justify-between">
+                <div>
+                    <p className="text-sm font-medium">Fitur Shift & Absensi</p>
+                    <p className="text-xs text-muted-foreground">Aktifkan atau nonaktifkan menu Shift di sidebar.</p>
+                </div>
+                <button
+                    type="button"
+                    onClick={toggleShiftFeature}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+                        shiftEnabled ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"
+                    }`}
+                >
+                    {shiftEnabled ? "Aktif" : "Nonaktif"}
+                </button>
+            </div>
+            <div className="pt-4 border-t border-border">
+                <p className="text-sm text-muted-foreground mb-2">Butuh data contoh untuk mencoba aplikasi?</p>
                 <button
                     type="button"
                     onClick={handleLoadSample}
-                    className="flex items-center justify-center gap-2 rounded-2xl text-sm font-semibold w-full py-3 border border-cyan-500 text-cyan-600 hover:bg-cyan-50 transition-colors"
+                    className="flex items-center justify-center gap-2 h-10 rounded-lg text-sm font-medium w-full border border-input bg-card text-foreground hover:bg-accent hover:text-accent-foreground transition-colors"
                 >
                     {sampleLoaded ? <Check className="w-4 h-4" /> : <Database className="w-4 h-4" />}
                     {sampleLoaded ? "Data Sample Berhasil Dimuat!" : "Muat Data Sample (Demo)"}
